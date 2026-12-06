@@ -1,0 +1,15 @@
+{
+  "schema": "apf.publication_status.v1",
+  "updated": "2026-12-06",
+  "published_paper": {
+    "paper": 13,
+    "title": "APF Paper 13 \u2014 The Minimal Admissibility Core",
+    "version": "9.0",
+    "version_doi": "10.5281/zenodo.24732709",
+    "url": "https://admissibilityphysics.com/papers/paper-13/"
+  },
+  "public_catalog": "https://admissibilityphysics.com/corpus.json",
+  "bundled_source_commit": "aae5d8be3342fb288f0fb90cbbb8e54b8f2c2fad",
+  "companion_snapshot_status": "historical; publication currency is not code currency",
+  "evidence_scope": "Read published assumptions and exact code before using a claim. Graphs are visualizations, not check execution."
+}
