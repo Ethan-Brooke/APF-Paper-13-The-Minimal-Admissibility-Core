@@ -1,12 +1,22 @@
 
 # Start here — APF Paper 13
 
-This repository contains companion materials for **The Minimal Admissibility Core**. The current published edition reviewed on December 6, 2026 is **v9.0**, with **Technical Supplement v1.0**.
+This repository contains companion materials for **The Minimal Admissibility Core**. The current published edition reviewed on December 24, 2026 is **v9.0**, with **Technical Supplement v1.0**.
 
 1. Read the [current paper entry](https://admissibilityphysics.com/papers/paper-13/) and [technical supplement](https://admissibilityphysics.com/papers/paper-13-supplement/).
 2. Use the [reading guide](https://admissibilityphysics.com/start-here.html) for the programme's starting points and evidence distinctions.
 3. Use [topic routes](https://admissibilityphysics.com/topics.html) and the [Reading Room](https://admissibilityphysics.com/reading-room.html) to locate other published papers.
 4. Before using this repository's code or AI context, identify its revision and the publication version it accompanies.
+
+## What does the quantum example add to finite accounting?
+
+We choose a wiring of rings, a reference, allowed moves, tests and a unit charge per recorded place. These choices let us check a particular physical model in Lean.
+
+[Animated walkthrough](https://admissibilityphysics.com/) · [Try the record experiment](https://admissibilityphysics.com/#record-test) · [What V1.9 proves](https://admissibilityphysics.com/quantum-chain/#proof) · [Lean source](https://github.com/Ethan-Brooke/The-Quantum-Chain)
+
+The Quantum Chain V1.9 proves five stages and the closing theorem for one drawn example in Spencer-Brown’s calculus. We specify the wiring, unit record cost and tests. Lean verifies reversible motion before recording and persistence of recorded answers in this system. The 31 readings document the choices and interpretation. The trace gives cost shares. Their interpretation as probabilities and the composition of independently prepared systems remain open.
+
+Use the [citation guide](ai_context/CITING.md) for the paper and [the V1.9 software DOI](https://doi.org/10.5281/zenodo.25621419) when citing the Lean release. Check the [repository map](ai_context/repo_map.json) for local files.
 
 ## Scope of the published paper
 

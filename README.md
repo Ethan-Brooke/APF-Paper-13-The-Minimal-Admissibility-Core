@@ -1,9 +1,17 @@
 # The Minimal Admissibility Core
 
-> **Published editions and repository scope — reviewed 2026-12-06.** This repository contains companion materials for APF Paper 13. For the published text, exact-edition citations, and links to its supplements, start with [the Reading Room entry](https://admissibilityphysics.com/papers/paper-13/). The catalog currently lists main-paper version **9.0**, [DOI 10.5281/zenodo.24732709](https://doi.org/10.5281/zenodo.24732709).
+> **Published editions and repository scope — reviewed 2026-12-24.** This repository contains companion materials for APF Paper 13. For the published text, exact-edition citations, and links to its supplements, start with [the Reading Room entry](https://admissibilityphysics.com/papers/paper-13/). The catalog currently lists main-paper version **9.0**, [DOI 10.5281/zenodo.24732709](https://doi.org/10.5281/zenodo.24732709).
 >
-> For the wider corpus, use the [reading guide](https://admissibilityphysics.com/start-here.html), [topic routes](https://admissibilityphysics.com/topics.html), and [complete Reading Room](https://admissibilityphysics.com/reading-room.html). Repository contents and bundled AI context may describe an earlier snapshot; do not infer their currency from the paper DOI. Executable checks report computations, and their results must be interpreted at their stated scope.
+> For the wider corpus, use the [reading guide](https://admissibilityphysics.com/start-here.html), [topic routes](https://admissibilityphysics.com/topics.html), and [complete Reading Room](https://admissibilityphysics.com/reading-room.html). Bundled manuscripts, code and historical notes may predate this edition. Executable checks report computations, and their results must be interpreted at their stated scope.
 
+
+## What does the quantum example add to finite accounting?
+
+We choose a wiring of rings, a reference, allowed moves, tests and a unit charge per recorded place. These choices let us check a particular physical model in Lean.
+
+[The Quantum Chain V1.9](https://github.com/Ethan-Brooke/The-Quantum-Chain) verifies the reconstruction in Lean 4 for one system drawn in Spencer-Brown’s calculus. The trace rule gives each answer’s share of the recording cost. Its interpretation as a probability remains open.
+
+[Animated walkthrough](https://admissibilityphysics.com/) · [Try the record experiment](https://admissibilityphysics.com/#record-test) · [What V1.9 proves](https://admissibilityphysics.com/quantum-chain/#proof) · [How to cite this work](ai_context/CITING.md)
 
 [AI reading entry point](START_HERE.md) · [Preserved previous README](history/github-refresh-2026-12-06/README.md)
 

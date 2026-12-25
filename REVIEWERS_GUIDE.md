@@ -1,21 +1,12 @@
 # Reviewers' Guide — APF Paper 13: The Minimal Admissibility Core
 
+> **Edition note.** This guide describes a companion snapshot. For the published argument, use [Paper 13 v9.0](https://admissibilityphysics.com/papers/paper-13/) and the [citation guide](ai_context/CITING.md). For the separate Lean example, see [The Quantum Chain V1.9](https://admissibilityphysics.com/quantum-chain/#proof).
+
 This guide is the physics-first walkthrough for peer reviewers of The Minimal Admissibility Core. It addresses the structural assumptions, anticipated objections, and falsification surfaces of the paper's argument. The intended audience is a peer reviewer with a background in physics or mathematics.
 
-The guide complements three other verification routes:
-- The [executable codebase](apf/) (run `python run_checks.py` for the full 0-theorem verification);
-- The [Colab notebook](APF_Reviewer_Walkthrough.ipynb) (zero-install, theorem-by-theorem cells with prose + code);
-- The [interactive derivation DAG](https://ethan-brooke.github.io/The-Minimal-Admissibility-Core/) (hover-for-details, click-for-dependencies, animated verification).
+## Where to start
 
----
-
-## The derivation in 0 steps
-
-The full chain from the foundational commitments to this paper's results:
-
-
-
-Each step is a single theorem. The dependencies form a directed acyclic graph (DAG) with no cycles; the [interactive DAG](https://ethan-brooke.github.io/The-Minimal-Admissibility-Core/) shows multiple derivation paths to the same result, which is structural redundancy: many results are over-determined and would survive even if individual derivation steps were weakened.
+Read [Paper 13](https://admissibilityphysics.com/papers/paper-13/) with its [technical supplement](https://admissibilityphysics.com/papers/paper-13-supplement/). For the research code, see the [setup notes](SETUP.md) and [local runner](run_checks.py). The [archived diagram](https://ethan-brooke.github.io/APF-Paper-13-The-Minimal-Admissibility-Core/) contains zero nodes. It supplies neither a proof nor a count of runnable checks.
 
 ---
 
@@ -94,7 +85,7 @@ This is a structured threat model. If any of the surfaces fails empirically, the
 
 The codebase has three files in `apf/`:
 
-- **`apf/core.py`** — the 0 theorem check functions for this paper. Each function constructs a mathematical witness, verifies the theorem's claim, and returns a structured result with name, dependencies, status, and key result.
+- **`apf/core.py`** contains historical implementations. Check the registry and the runner before reporting a result.
 - **`apf/apf_utils.py`** — exact arithmetic utilities (mostly `Fraction`-based; numpy/scipy where required by specific numerical lemmas).
 - **`apf/bank.py`** — registry of all check functions in this repo, plus the `run_all()` runner.
 
@@ -112,13 +103,13 @@ This stratification is a deliberate methodological commitment: matrices are deri
 
 ## The complex-field justification
 
-The complex numbers as the unique admissible amplitude field is not a postulate but a derived selection (Paper 1 T2c, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$ ruling out $\mathbb{R}$ and $\mathbb{H}$ respectively). This paper does not re-derive the complex-field selection; it inherits from Paper 1 ($T_{2c}$, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$). For the original derivation, see Paper 1's [REVIEWERS_GUIDE.md](https://github.com/Ethan-Brooke/The-Enforceability-of-Distinction/blob/main/REVIEWERS_GUIDE.md).
+The complex numbers as the unique admissible amplitude field is not a postulate but a derived selection (Paper 1 T2c, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$ ruling out $\mathbb{R}$ and $\mathbb{H}$ respectively). This paper does not re-derive the complex-field selection; it inherits from Paper 1 ($T_{2c}$, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$). For the original derivation, see Paper 1's [REVIEWERS_GUIDE.md](https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/blob/main/REVIEWERS_GUIDE.md).
 
 ---
 
 ## Citation and Zenodo
 
-This repository is the executable mathematical appendix to APF Paper 13. The canonical archival deposit is at [https://doi.org/10.5281/zenodo.18361446](https://doi.org/10.5281/zenodo.18361446) (DOI: 10.5281/zenodo.18361446).
+Use [Paper 13 v9.0](https://doi.org/10.5281/zenodo.24732709) for this published edition. The [concept DOI](https://doi.org/10.5281/zenodo.18361446) follows the work across editions.
 
 ---
 
