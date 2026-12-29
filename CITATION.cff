@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the paper. For a formal proof, cite the Technical Supplement and the name of the theorem."
+title: "The Minimal Admissibility Core: paper, Technical Supplement and Lean 4 files"
+type: software
+authors:
+  - family-names: Brooke
+    given-names: "Ethan S."
+    affiliation: "Independent Researcher, San Anselmo, California, USA"
+    orcid: "https://orcid.org/0009-0001-2261-4682"
+repository-code: "https://github.com/Ethan-Brooke/APF-Paper-13-The-Minimal-Admissibility-Core"
+url: "https://admissibilityphysics.com/papers/paper-13/"
+license: Apache-2.0
+version: "10.1"
+date-released: 2026-12-28
+preferred-citation:
+  type: article
+  title: "The Minimal Admissibility Core"
+  authors:
+    - family-names: Brooke
+      given-names: "Ethan S."
+      orcid: "https://orcid.org/0009-0001-2261-4682"
+  year: 2026
+  version: "10.1"
+  doi: 10.5281/zenodo.18361446
+references:
+  - type: article
+    title: "The Minimal Admissibility Core. Technical Supplement"
+    authors:
+      - family-names: Brooke
+        given-names: "Ethan S."
+    year: 2026
+    version: "10.3"
+    doi: 10.5281/zenodo.24732702

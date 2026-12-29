@@ -1,28 +1,21 @@
-# LaTeX build artifacts
+# Lean
+.lake/
+build.txt
+
+# LaTeX
 *.aux
-*.toc
-*.out
-*.log
-*.fls
-*.fdb_latexmk
-*.synctex.gz
 *.bbl
 *.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.egg-info/
-.pytest_cache/
-
-# Editors / OS
+# Systems and editors
 .DS_Store
-.vscode/
 .idea/
-desktop.ini
+.vscode/
 Thumbs.db
-
-# Notebook checkpoints
-.ipynb_checkpoints/
+desktop.ini
