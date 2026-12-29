@@ -1,116 +1,59 @@
-# Reviewers' Guide — APF Paper 13: The Minimal Admissibility Core
+# For reviewers: Paper 13
 
-> **Edition note.** This guide describes a companion snapshot. For the published argument, use [Paper 13 v9.0](https://admissibilityphysics.com/papers/paper-13/) and the [citation guide](ai_context/CITING.md). For the separate Lean example, see [The Quantum Chain V1.9](https://admissibilityphysics.com/quantum-chain/#proof).
+This page lists the assumptions of *The Minimal Admissibility Core* with the kind of observation that would contradict each, and states where the argument can be attacked. The numbers refer to the [paper](paper/Paper_13_Minimal_Admissibility_Core_v10.1.pdf), version 10.1. In the [Technical Supplement](paper/Paper_13_Minimal_Admissibility_Core_Supplement_v10.3.pdf) the theorems have the same numbers with the prefix S.
 
-This guide is the physics-first walkthrough for peer reviewers of The Minimal Admissibility Core. It addresses the structural assumptions, anticipated objections, and falsification surfaces of the paper's argument. The intended audience is a peer reviewer with a background in physics or mathematics.
+## The nineteen assumptions
 
-## Where to start
+| | Assumption | What would contradict it |
+|---|---|---|
+| **R1** | *Budget.* What is held never has a price above a fixed number *C* | a bounded system in which the number of lasting records grows without limit at a fixed supply, if each has at least a fixed price |
+| **R2** | *Least cost.* Every additional record raises the price by at least a fixed amount *ε* > 0 | records that remain readable while the cost of a further one tends to zero |
+| **R3** | *Persistence.* No operation removes a record | nothing. It states which marks are called records: a mark that is removed is not a record in this sense |
+| **R4** | *Return.* If an operation leaves the set of records unchanged, there is a way back | a change that leaves no record anywhere and cannot be undone. Models of spontaneous collapse predict such changes, and experiments search for them |
+| **C1** | *Comparison.* The comparison of two preparations is symmetric, and that of a formal sum with itself is not negative | overlaps of finitely many preparations whose matrix has a negative eigenvalue |
+| **C2** | *Finiteness.* Finitely many formal sums determine all others | a bounded system in which the number of independent preparations grows without limit as the precision increases |
+| **C3** | *Adjoints.* What an operator does to the first member of a comparison can be done to the second instead | an operation that changes overlaps in a way for which no combination of available operations supplies the counterpart on the other preparation |
+| **C4** | *Quarter turn.* One operator commutes with all others, and applied twice it reverses the sign of every comparison | phases that do not commute, or a system without phases |
+| **E1** | *Negations.* The sure answer is available, and with each answer its negation | for E1 to E3: an effect that belongs to the algebra of a system and that no apparatus can realize, even approximately |
+| **E2** | *Parts.* With each answer every fraction of it is available | |
+| **E3** | *Sums.* If two available answers do not exceed the sure answer together, their sum is available | |
+| **E4** | *Enough answers.* Every self-adjoint operator is a combination of available answers | two preparations that differ in the comparison and in the chance of no answer |
+| **P1** | *Additivity.* If the sum of two effects is an effect, its chance is the sum of their chances | an answer whose chance depends on which other answers the question has |
+| **P2** | *Names.* If the answers are listed in another order, each keeps its chance | nothing. It states that a list is a description. A chance that depends on the order indicates a property that the amplitudes do not contain |
+| **P3** | *Division.* If answers are divided by a further question, the chance of each is the sum of the chances of its pieces | a beam that is divided into two, with a total that differs from the undivided one |
+| **D1** | *Commuting parts.* Operators of different parts commute | an operation on one part that changes the chances of the other |
+| **D2** | *One quarter turn.* The two parts share a quarter turn | two systems whose phases have no common reference |
+| **D3** | *Nothing further.* The operators of the parts together generate those of the pair | two states of a pair that agree in all joint chances of tests on the parts and differ in another test |
+| **K** | *Copies.* No negative chance results if a copy, to which nothing is done, stands beside the system | an operation on one member of an entangled pair, not correlated with the pair before, whose result has a negative chance |
 
-Read [Paper 13](https://admissibilityphysics.com/papers/paper-13/) with its [technical supplement](https://admissibilityphysics.com/papers/paper-13-supplement/). For the research code, see the [setup notes](SETUP.md) and [local runner](run_checks.py). The [archived diagram](https://ethan-brooke.github.io/APF-Paper-13-The-Minimal-Admissibility-Core/) contains zero nodes. It supplies neither a proof nor a count of runnable checks.
+The exact statements are in [`TheAssumptions.lean`](Lean/TheAssumptions.lean) and in Section S2 of the supplement. The labels C1 to C4 denote other conditions in Paper 50.
 
----
+## Where the argument can be attacked
 
-## Pre-empting the operational-witness objection
+1. **Independence inside a group.** Theorem 2 gives, for each assumption, a system in which the others of its group hold. The groups build on one another, and the theorem does not state that an assumption could not be replaced by one that is weaker in some other sense (Section 4).
+2. **What the model shows.** In Theorem 1 the answers, the chances, the pair and the transformations are specified as mathematical objects. It is not claimed that each of them can be carried out by a run of the model, nor that the chances follow from the rules for records (Section 3).
+3. **Records and pairs.** For these two groups only one direction is proved. The conclusion does not imply the assumptions.
+4. **The number 61.** It depends on what is put in: the gauge group, the multiplets, three generations, free fields before the Higgs mechanism, CPT, and no right-handed neutrino. Without CPT the number would be 118. With three right-handed neutrinos the numbers would be 64 and 22. Four colors and two generations also give 61 (Section 6.2).
+5. **The conjecture.** It was formulated when the observed values were known. No reason is known why every kind should count equally in an energy, nor why the equality should hold at present. If any division is permitted, about ten of the 111 denominators from 10 to 120 reproduce the values of Planck for the three shares to one standard deviation (Section 7).
 
-A common objection to executable mathematical appendices is that the test-case witnesses (specific small examples used to verify the theorem) "smuggle in" the very structure being derived. Each test-case witness in this paper is the smallest concrete instance of a structure already proved in the abstract argument. Witnesses are constructed *after* the abstract claim is established, never before. The reviewer can re-derive each witness from the abstract derivation chain, not the other way around. If a witness appears to smuggle structure in, the corresponding `check_*` function will fail when the witness is replaced with an explicit countermodel.
+## The conjecture and the data
 
----
+| Data | Ω<sub>b</sub>/Ω<sub>m</sub>, conjectured 3/19 = 0.1579 | | Ω<sub>m</sub>, conjectured 19/61 = 0.3115 | |
+|---|---|---:|---|---:|
+| Planck | 0.1564 ± 0.0016 | +0.9 σ | 0.3153 ± 0.0073 | −0.5 σ |
+| Planck, ACT | 0.1580 ± 0.0015 | 0.0 σ | 0.3116 ± 0.0071 | 0.0 σ |
+| Planck, ACT, SPT | 0.1563 ± 0.0012 | +1.4 σ | 0.3175 ± 0.0055 | −1.1 σ |
+| Planck, ACT, lensing, DESI | 0.1606 ± 0.0009 | −2.9 σ | 0.3003 ± 0.0035 | +3.2 σ |
+| Planck, ACT, SPT, DESI | 0.1592 ± 0.0009 | −1.5 σ | 0.3045 ± 0.0033 | +2.1 σ |
 
-## The structural assumptions
+The deviations are those of the conjectured from the observed value. The rows are not independent of one another, and all of them assume a cosmological constant and a flat universe. The sources are given in Table 5 of the paper. The conjecture is false if the share of baryons in matter is established to differ from 3/19, if a further elementary field is discovered, in particular a particle of dark matter, or if neutrinos are shown to have right-handed partners.
 
-Beyond Axiom A1, this paper relies on the four PLEC components and a small set of structural regularity conditions:
+## The formal proofs
 
-- **A1 (Finite Enforcement Capacity)** — at any interface, the total enforcement cost across maintained distinctions is bounded.
-- **MD (Minimum Distinction)** — every physical distinction has strictly positive enforcement cost (positive floor μ\* > 0).
-- **A2 (Argmin selection)** — the realized configuration is the argmin of cost over the admissible set.
-- **BW (Boundary Weight / Non-degeneracy)** — the cost spectrum is rich enough that the argmin is generically informative.
+The [guide to the Lean files](Lean/README.md) lists the formal counterpart of every result.
 
-The four are pairwise logically independent (proved in Paper 1's Technical Supplement §1 with explicit countermodels). Together they define the variational structure named the **Principle of Least Enforcement Cost (PLEC)**: *reality is the minimum-cost expression of distinction compatible with finite capacity.*
+**Not formalized.** The statements on the representations of the Standard Model, that is, that the multiplets give irreducible parts. The remarks on subspaces that are not closed. Proposition A for the direction from commuting operators to a classical system. The comparison with observations.
 
-_No paper-specific assumptions beyond the PLEC framework._
+## Contact
 
----
-
-## The identifications
-
-Several mappings between enforcement concepts and standard mathematical structures are used in the paper. They are **motivated, not deduced**, and reviewers should pay particular attention to their justification:
-
-1. **Distinction ↔ binary partition of admissible configurations.** Spencer-Brown's distinction primitive (drawing the line between *this* and *not-this*) is identified with a binary measurement / partition at an enforcement interface. Motivated, not deduced.
-
-2. **Cost ↔ resource expenditure.** The framework's $\varepsilon(d)$ functional is identified with the operational resource (energy / mass / barrier height) that maintains a distinction in any specific laboratory instance. This is a multi-resource correspondence; specific identifications appear in domain-specific papers (Paper 7 for action / Lagrangian, Paper 6 for spacetime metric, etc.).
-
-3. **Capacity bound ↔ physical scarcity.** $C(\Gamma) < \infty$ at every interface is identified with the universally observed pattern that any specific physical system supports finitely many distinguishable states (Bekenstein--Hawking, Landauer, Ashby). Motivated by these traditions; not derived from them.
-
-4. **Argmin ↔ realization.** The realized configuration at an interface is identified with the $\arg\min$ of total enforcement cost over the admissible set. This is a *locator*, not a process: nothing is doing the optimization; the argmin is what realization *means* under the framework.
-
-5. **Hilbert space ↔ minimal representation of the noncommutative enforcement algebra.** Per the Paper 1 GNS argument, complex Hilbert space appears as the *unique* representational target for the algebraic structure that finite enforcement forces. Not assumed; selected via Frobenius.
-
-These identifications are conventional rather than discovered: they are the choice that makes the framework's vocabulary and standard mathematics align. None is internally derivable.
-
----
-
-## What is *not* proved in this paper
-
-To prevent scope inflation, the following are flagged explicitly as *outside* the scope of Minimal Admissibility Core:
-
-- **Specific gauge-group derivations** belong to Paper 2; this paper assumes them as imports if cited.
-- **Specific particle content / generation count** belongs to Papers 2 and 4; not derived here.
-- **Quantitative cosmological observables** beyond what is explicitly cited belong to Papers 3 (entropy / horizon) and 6 (geometry / DESI).
-- **Quantum-gravity backreaction** is out of scope for any single paper in the current APF series; it is a future direction.
-- **Numerical mass values** (absolute scales for $m_t$, $m_b$, $m_\nu$) are open problems noted in Paper 4 and the Engine paper; not within this paper's scope.
-- **Spacetime dimension** (D = 4) is structurally derived in Paper 6 from Lovelock uniqueness; this paper assumes it where used.
-
-If a reviewer concludes that the paper claims any of the above without supplying a proof for it, the reviewer is correct that the paper does not deliver that claim — those claims belong to other papers in the series and are explicitly flagged as such.
-
----
-
-## How to falsify: attack surfaces
-
-Each falsifier below targets a specific theorem or structural assumption. The corresponding code change in `apf/core.py` is also identified; reviewers can modify the codebase and re-run `python run_checks.py` to test each surface directly.
-
-| # | Surface | Code-level test |
-|---|---------|------------------|
-| 1 | **Numerical disagreement.** A predicted observable disagrees with experiment beyond the framework's stated tolerance. | Modify the corresponding `check_*` to use the published experimental value; observe failure. |
-| 2 | **Structural redundancy collapse.** Removing one PLEC component (A1, MD, A2, BW) leaves the derivation chain intact. | Comment out the test for the removed component in `apf/core.py`; observe other downstream checks failing. |
-| 3 | **Reconstruction-program parity.** A standard quantum reconstruction (Hardy / CDP / Masanes--Müller) reaches the same conclusion with a strictly weaker assumption set. | Extract the GPT axioms used by the comparator; supply them as inputs to the relevant `apf/core.py` functions. |
-| 4 | **Composition / locality break.** A multi-interface test with one interface deliberately violating $L_{\rm loc}$ does not produce the expected falsification mode. | Modify `check_L_loc` countermodel; rerun and observe expected vs. actual behavior. |
-| 5 | **Cost-functional uniqueness fails.** An alternative cost functional satisfies all framework axioms equally well. | Replace the cost functional in `apf_utils.py`; observe whether downstream checks still pass. |
-| 6 | **Scope-creep test.** A claim attributed to this paper is shown to actually require an unstated assumption. | Trace the claim's `\coderef`s through the bank dependency chain; identify any check that exits the paper's named scope. |
-
-This is a structured threat model. If any of the surfaces fails empirically, the paper falsifies on that specific point.
-
----
-
-## Reading the code
-
-The codebase has three files in `apf/`:
-
-- **`apf/core.py`** contains historical implementations. Check the registry and the runner before reporting a result.
-- **`apf/apf_utils.py`** — exact arithmetic utilities (mostly `Fraction`-based; numpy/scipy where required by specific numerical lemmas).
-- **`apf/bank.py`** — registry of all check functions in this repo, plus the `run_all()` runner.
-
-Execution model: `run_checks.py` calls `bank.run_all()`, which iterates over every registered check and aggregates pass/fail/error counts. Individual checks can be invoked via `apf.bank.get_check('T_Born')()`.
-
----
-
-## Scalar-to-matrix boundary
-
-A characteristic feature of the APF program is that the early derivations use only finite sets and exact rational arithmetic (no matrices, no complex numbers, no linear algebra). Matrices first appear at the GNS construction (T2 in Paper 1), as the *minimal representation* of structure that the earlier scalar-only theorems prove must exist. This paper inherits the scalar-to-matrix transition from Paper 1's $T_2$. No new derivations of matrix structure occur in this paper; matrices appear where Paper 1 already established them.
-
-This stratification is a deliberate methodological commitment: matrices are derived as representations of an already-proved abstract structure, not assumed as the substrate of the framework.
-
----
-
-## The complex-field justification
-
-The complex numbers as the unique admissible amplitude field is not a postulate but a derived selection (Paper 1 T2c, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$ ruling out $\mathbb{R}$ and $\mathbb{H}$ respectively). This paper does not re-derive the complex-field selection; it inherits from Paper 1 ($T_{2c}$, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$). For the original derivation, see Paper 1's [REVIEWERS_GUIDE.md](https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/blob/main/REVIEWERS_GUIDE.md).
-
----
-
-## Citation and Zenodo
-
-Use [Paper 13 v9.0](https://doi.org/10.5281/zenodo.24732709) for this published edition. The [concept DOI](https://doi.org/10.5281/zenodo.18361446) follows the work across editions.
-
----
-
-*Generated by the APF `create-repo` skill on 2026-04-19. Codebase snapshot: v6.9 (frozen 2026-04-18; 355 verify_all checks, 342 bank-registered theorems, 48 quantitative predictions).*
+No outside expert has reviewed the work yet. Corrections and questions are welcome at brooke.ethan@gmail.com or as an [issue](https://github.com/Ethan-Brooke/APF-Paper-13-The-Minimal-Admissibility-Core/issues) in this repository.

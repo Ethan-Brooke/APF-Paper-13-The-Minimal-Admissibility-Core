@@ -1,0 +1,43 @@
+# Checks every proof on GitHub's own machine, whenever a file changes.
+name: Check the proofs
+on:
+  push:
+    branches: ["main", "new-edition"]
+    paths-ignore: ["paper/**", "figures/**", "docs/**", "**.md", "CITATION.cff"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: proofs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib
+        run: lake exe cache get
+      - name: Check every proof
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.txt | grep -v "warning\|linter" | tail -40
+      - name: Check the axioms
+        run: |
+          python3 - <<'EOF'
+          import re
+          text = re.sub(r"\s+", " ", open("build.txt", encoding="utf-8").read())
+          results = re.findall(r"'([^' ]+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", text)
+          standard = {"propext", "Classical.choice", "Quot.sound"}
+          other = {a.strip() for r in results for a in r[2].split(",") if a.strip()} - standard
+          assert "declaration uses 'sorry'" not in text and "declaration uses `sorry`" not in text, "a proof has a gap"
+          assert not other, f"other axioms: {other}"
+          assert len({r[0] for r in results}) == 46, f"{len(results)} results reported, 46 expected"
+          print("46 results, none outside the three standard axioms")
+          EOF

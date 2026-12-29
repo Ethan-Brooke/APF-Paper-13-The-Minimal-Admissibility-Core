@@ -1,0 +1,39 @@
+name = "Paper13"
+version = "10.3.0"
+defaultTargets = ["Paper13"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Paper13"
+srcDir = "Lean"
+roots = [
+  "SimpleDirect",
+  "MinimalPage",
+  "MinimalAgain",
+  "MinimalStages",
+  "WhatCannotBeUndone",
+  "ThingsApart",
+  "TimeReversalIsLocal",
+  "TheStripsMeetIt",
+  "WhatNoComparisonShows",
+  "AQuarterTurnIsEnough",
+  "TheTraceRule",
+  "TheStripsAreAnExample",
+  "AnswersAtFullStrength",
+  "ASureAnswer",
+  "EqualPieces",
+  "ThreeAnswersAreEnough",
+  "ACopyBesideIt",
+  "TheAssumptions",
+  "EachIsNeeded",
+  "MarkForever",
+  "WhatFollows",
+  "AllTogether",
+  "ClosedKinds",
+  "HowManyKinds",
+  "Checked"
+]

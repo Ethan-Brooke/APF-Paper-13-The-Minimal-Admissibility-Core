@@ -1,0 +1,588 @@
+% APF Paper 13. The Minimal Admissibility Core. Technical Supplement. Version 10.3, December 2026.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,array,longtable,enumitem,caption,needspace,placeins,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=14pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\widowpenalty10000\clubpenalty10000\emergencystretch=1.4em
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\e}{\varepsilon}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\rec}{\operatorname{rec}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 4pt}\setlength{\floatsep}{10pt plus 3pt minus 3pt}\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.82}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyhead[R]{\small E.~S.~Brooke}\fancyfoot[C]{\thepage}
+
+\usepackage[hidelinks,pdftitle={The Minimal Admissibility Core. Technical Supplement},pdfsubject={APF Paper 13},pdfauthor={Ethan S. Brooke}]{hyperref}
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}\newtheorem{example}{Example}\newtheorem{condition}{Condition}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetheorem}{S\arabic{theorem}}\renewcommand{\theproposition}{\Alph{proposition}}\renewcommand{\thedefinition}{S\arabic{definition}}\renewcommand{\theexample}{S\arabic{example}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\C}{\mathbb C}\newcommand{\A}{\mathcal A}\newcommand{\tr}{\operatorname{tr}}\newcommand{\re}{\operatorname{Re}}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\1}{\mathbf 1}
+\fancyhead[L]{\small\itshape APF Paper 13: The Minimal Admissibility Core. Technical Supplement}
+\title{\textbf{The Minimal Admissibility Core}\\[0.45em]\large Technical Supplement: Statements and Proofs\\[0.5em]\normalsize Paper~13 of the Admissibility Physics Framework}
+\author{Ethan S.~Brooke\thanks{Electronic address: brooke.ethan@gmail.com. ORCID: \href{https://orcid.org/0009-0001-2261-4682}{0009-0001-2261-4682}. \copyright\ 2026 Ethan S.\ Brooke. Licensed under CC BY~4.0.}}
+\date{\small Version 10.3, December 2026}
+\theoremstyle{definition}\newtheorem{conjecture}{Conjecture}\newtheorem*{definition*}{Definition}
+\newcommand{\as}[1]{\textup{(#1)}}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,breaklines=true,breakindent=1.2em,aboveskip=4pt,belowskip=6pt,xleftmargin=.8em,extendedchars=true,inputencoding=utf8,literate={ℝ}{{$\mathbb R$}}1 {ℂ}{{$\mathbb C$}}1 {ℤ}{{$\mathbb Z$}}1 {ℕ}{{$\mathbb N$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {→}{{$\to$}}1 {ₗ}{{$_{\ell}$}}1 {ₐ}{{$_{a}$}}1 {↔}{{$\leftrightarrow$}}1 {∧}{{$\land$}}1 {∈}{{$\in$}}1 {≤}{{$\le$}}1 {≠}{{$\ne$}}1 {≃}{{$\simeq$}}1 {⊤}{{$\top$}}1 {×}{{$\times$}}1 {Φ}{{$\Phi$}}1 {ε}{{$\varepsilon$}}1 {ρ}{{$\rho$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {∉}{{$\notin$}}1 {⊆}{{$\subseteq$}}1 {⬝}{{$\cdot$}}1 {ᵥ}{{$_v$}}1 {⊔}{{$\sqcup$}}1 {∑}{{$\sum$}}1 {Σ}{{$\Sigma$}}1 {ι}{{$\iota$}}1 {κ}{{$\kappa$}}1 {φ}{{$\varphi$}}1 {ψ}{{$\psi$}}1 {•}{{$\cdot$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {⟪}{{$\langle\!\langle$}}1 {⟫}{{$\rangle\!\rangle$}}1 {ᴴ}{{$^{H}$}}1 }
+\newcommand{\formal}[1]{\par\nopagebreak\vspace{-3pt}{\footnotesize\noindent\raggedright Lean: #1.\par}\vspace{4pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Papers~1 and~5 of this series state their assumptions one group at a time. Here they are collected in one list of nineteen, on records, the comparison of preparations, answers, chances, pairs and copies. We prove that they are consistent, since one family of finite systems satisfies all of them, and that none can be omitted: for each assumption there is a system in which the others of its group hold and this one fails. For comparison, answers, additive chances and copies we prove in addition that the group is equivalent to its conclusion, namely complex matrices with their conjugate transposes, the availability of every effect, a density matrix, and the form of Kraus for transformations. Any other assumptions that lead to one of these conclusions therefore imply those listed here. For each assumption we state what kind of observation would contradict it.
+
+In a second part we ask how many kinds of states a given set of symmetries can distinguish. The answer is the number of irreducible parts. For the free fields of the Standard Model before the Higgs mechanism, with three generations, one Higgs doublet and no right-handed neutrino, the symmetries of space-time together with CPT give 61, and the gauge symmetry reduces this to 19. The field content is taken from experiment and is not derived. That the ratios $19/61$ and $42/61$ are the shares of matter and dark energy today, and $3/19$ the share of baryons in matter, is stated as a conjecture, together with the observations that support it and those that do not.
+
+The theorems have been verified in the proof assistant Lean~4. The assumptions are not derived.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A set of assumptions should satisfy three requirements. The assumptions should be consistent with one another. None of them should be superfluous. And for every result it should be known which of them it uses. This supplement examines the assumptions of Papers~1 and~5 of the series \cite{P1,P5} with respect to these requirements. The model of Paper~50 \cite{P50} serves as an example. The conditions that Paper~50 puts on its model, and the symmetry of outcomes that it uses for Born's rule, are not part of the list. The proofs that lead from the assumptions to their consequences are given in those papers and are not repeated.
+
+The method for the second requirement is that of Huntington \cite{Huntington}, who showed in 1904 that the postulates of Boolean algebra are independent by giving, for each of them, a system that satisfies the others and not this one. We give nineteen such systems in Sec.~\ref{sec:needed}, each with respect to the assumptions of the same group. They are elementary, and most of them have a simple physical meaning.
+
+The word \emph{minimal} in the title is used in the following sense. First, no assumption follows from the others of its group (Theorem~\ref{T2}). Second, for four of the groups the assumptions follow from their conclusion (Theorem~\ref{T3}). Any other set of assumptions with the same conclusion then implies each of ours, and nothing weaker is sufficient. We do not claim that no shorter list could be written in other words.
+
+Section~\ref{sec:count} is independent of the list. It concerns the number 61, which has been used in this series since its beginning as the number of types of the Standard Model, and gives a definition and a theorem from which this number is obtained. Section~\ref{sec:shares} states a conjecture on it.
+
+\section{The assumptions}\label{sec:list}
+
+The assumptions form six groups, which concern different objects. The first concerns the records of a system. The second concerns the comparison of preparations, and its conclusion is a system of complex matrices. The remaining groups concern such systems. Figure~\ref{fig:groups} gives an overview, and Table~\ref{tab:list} contains, for each assumption, the kind of observation that would contradict it.
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{groups.pdf}
+\caption{The six groups of assumptions, and what each gives. A double arrow means that the group is equivalent to its conclusion, a single arrow that the conclusion follows (Theorem~\ref{T3} and Table~\ref{tab:follows}). The groups in the bracket concern systems of complex matrices. For chances there are two ways, and either is sufficient.}\label{fig:groups}
+\end{figure}
+
+\paragraph{Records.} Let $S$ be a set of conditions of a system, and let some operations be available, each of which leads from one condition to another. We write $x\leadsto y$ if $y$ is reached from $x$ by finitely many operations or by none. In the condition $x$ the finite set $\rec(x)$ of records is held. A set $A$ of records has the price $J(A)$, with $J(\varnothing)=0$.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{R1}] \emph{Budget.} There is a number $C$ such that $J(\rec(x))\le C$ for every condition $x$.
+\item[\as{R2}] \emph{Least cost.} There is a number $\e>0$ such that $J(A\cup\{r\})\ge J(A)+\e$ whenever $r\notin A$ and $J(A\cup\{r\})\le C$.
+\item[\as{R3}] \emph{Persistence.} If an operation leads from $x$ to $y$, then $\rec(x)\subseteq\rec(y)$.
+\item[\as{R4}] \emph{Return.} If an operation leads from $x$ to $y$ and $\rec(y)=\rec(x)$, then $y\leadsto x$.
+\end{itemize}
+
+\paragraph{Comparison.} Let $V$ be the real vector space of formal sums of preparations, $s$ a real bilinear form on $V$, and $\A$ the real algebra of operators on $V$ that is generated by the operations.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{C1}] \emph{Comparison.} $s(x,y)=s(y,x)$ and $s(w,w)\ge0$ for all $x,y,w\in V$.
+\item[\as{C2}] \emph{Finiteness.} There are finitely many members of $V$ such that for every $w\in V$ a linear combination $v$ of them satisfies $s(w,y)=s(v,y)$ for all $y$.
+\item[\as{C3}] \emph{Adjoints.} For every $a\in\A$ there is $b\in\A$ with $s(ax,y)=s(x,by)$ for all $x,y$.
+\item[\as{C4}] \emph{Quarter turn.} There is $J\in\A$ with $s(JJx,y)=-s(x,y)$ and $s(Jax,y)=s(aJx,y)$ for all $a\in\A$ and all $x,y$.
+\end{itemize}
+
+\paragraph{Answers.} Let $B$ be an algebra of complex $n\times n$ matrices over the real numbers. An \emph{effect} of $B$ is a matrix $E\in B$ with $0\le E\le\1$, and $\1$ is the sure answer. Let $O$ be the set of available answers, all of which are effects of $B$.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{E1}] \emph{Negations.} $\1\in O$, and with $E$ also $\1-E$ belongs to $O$.
+\item[\as{E2}] \emph{Parts.} If $E\in O$ and $0\le r\le1$, then $rE\in O$.
+\item[\as{E3}] \emph{Sums.} If $E,F\in O$ and $E+F\le\1$, then $E+F\in O$.
+\item[\as{E4}] \emph{Enough answers.} Every $H\in B$ with $H^\dagger=H$ is a real linear combination of members of $O$.
+\end{itemize}
+
+\paragraph{Chances.} There are two ways to obtain chances, and either is sufficient. In the first, a chance $p(E)\ge0$ is assigned to every effect, with $p(\1)=1$.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{P1}] \emph{Additivity.} $p(E+F)=p(E)+p(F)$ if $E$, $F$ and $E+F$ are effects.
+\end{itemize}
+In the second, a question is a list $a_1,\dots,a_n$ of complex amplitudes, one for each answer, and a rule assigns to it nonnegative chances whose sum is 1 if $\sum_i|a_i|^2\ne0$. The length $n$ is arbitrary.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{P2}] \emph{Names.} If the answers are listed in another order, each answer keeps its chance.
+\item[\as{P3}] \emph{Division.} Let every answer $i$ be replaced in the list by finitely many consecutive pieces $b_{ik}$ with $\sum_k|b_{ik}|^2=|a_i|^2$, by none if $a_i=0$, such that there are no more than $M$ pieces altogether. Then the chance of $i$ is the sum of the chances of its pieces.
+\end{itemize}
+
+\paragraph{Pairs.} Let $P$ be the real algebra of a pair of systems, and let $A_1$ and $A_2$ be the subalgebras of its parts.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{D1}] \emph{Commuting parts.} $ab=ba$ for $a\in A_1$ and $b\in A_2$.
+\item[\as{D2}] \emph{One quarter turn.} There is $J\in A_1\cap A_2$ with $J^2=-\1$ that commutes with all members of $P$.
+\item[\as{D3}] \emph{Nothing further.} $A_1$ and $A_2$ together generate $P$.
+\end{itemize}
+
+\paragraph{Copies.} Let $\Phi$ be a complex linear map from the $n\times n$ to the $m\times m$ matrices, which describes what is done to a system.
+\begin{itemize}[leftmargin=3.2em]
+\item[\as{K}] \emph{Copies.} If $X\ge0$ is a matrix for the system together with an untouched copy of it, and $\Phi$ is applied to the system alone, the result is $\ge0$.
+\end{itemize}
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{1.25in}>{\raggedright\arraybackslash}p{4.05in}@{}}
+\toprule
+& Assumption & What would contradict it\\\midrule\endfirsthead
+\toprule & Assumption & What would contradict it\\\midrule\endhead
+\bottomrule\endfoot
+\bottomrule\\[-4pt]\caption{The nineteen assumptions, and what kind of observation would contradict each of them.}\label{tab:list}\endlastfoot
+\as{R1} & Budget & a bounded system in which the number of lasting records grows without limit at a fixed supply, if each has at least a fixed price\\\addlinespace[2pt]
+\as{R2} & Least cost & records that remain readable while the cost of a further one tends to zero\\\addlinespace[2pt]
+\as{R3} & Persistence & nothing: it states which marks are called records. A mark that is removed is not a record in this sense\\\addlinespace[2pt]
+\as{R4} & Return & a change that leaves no record anywhere and cannot be undone. Models of spontaneous collapse predict such changes, and experiments search for them \cite{Bassi}\\\addlinespace[2pt]
+\as{C1} & Comparison & overlaps of finitely many preparations whose matrix has a negative eigenvalue\\\addlinespace[2pt]
+\as{C2} & Finiteness & a bounded system in which the number of independent preparations grows without limit as the precision increases\\\addlinespace[2pt]
+\as{C3} & Adjoints & an operation that changes overlaps in a way for which no combination of available operations supplies the counterpart on the other preparation\\\addlinespace[2pt]
+\as{C4} & Quarter turn & phases that do not commute, which Peres proposed to look for \cite{Peres}, or a system without phases\\\addlinespace[2pt]
+\as{E1}--\as{E3} & Negations, parts, sums & an effect that belongs to the algebra of a system and that no apparatus can realize, even approximately\\\addlinespace[2pt]
+\as{E4} & Enough answers & two preparations that differ in the comparison and in the chance of no answer\\\addlinespace[2pt]
+\as{P1} & Additivity & an answer whose chance depends on which other answers the question has\\\addlinespace[2pt]
+\as{P2} & Names & nothing: it states that a list is a description. A chance that depends on the order indicates a property that the amplitudes do not contain\\\addlinespace[2pt]
+\as{P3} & Division & a beam that is divided into two, with a total that differs from the undivided one. Tests of the squares with three paths \cite{Sinha} bear on it\\\addlinespace[2pt]
+\as{D1} & Commuting parts & an operation on one part that changes the chances of the other\\\addlinespace[2pt]
+\as{D2} & One quarter turn & two systems whose phases have no common reference. Tests of quantum theory with real numbers \cite{Renou} bear on \as{C4} and \as{D2} together\\\addlinespace[2pt]
+\as{D3} & Nothing further & two states of a pair that agree in all joint chances of tests on the parts and differ in another test\\\addlinespace[2pt]
+\as{K} & Copies & an operation on one member of an entangled pair, not correlated with the pair before, whose result has a negative chance\\
+\end{longtable}}
+
+\noindent
+A system need not satisfy all of the groups. Paper~1 uses the first alone. In Paper~50 the labels (C1)--(C4) denote other conditions. Conditions \as{C1}--\as{C4} do not refer to a budget. In \as{P1} the chance of an answer does not depend on the question to which it belongs, since $p$ is a function of the effect. This is a restriction, and it is the main assumption in the theorems of Gleason and Busch \cite{Gleason,Busch}.
+
+\section{The assumptions are consistent}\label{sec:together}
+
+The model of Paper~50 consists of $n$ strips and a reference strip. Each carries two bits, and what is done to the strips is a sequence of elementary steps. If a bit is recorded, the record is kept.
+
+\begin{theorem}[consistency]\label{T1}
+Let $n\ge1$. For the system of $n$ strips the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Let every record have the price 1. Then \as{R1} holds with $C=2n$, \as{R2} with $\e=1$, and \as{R3} and \as{R4} hold.
+\item Let $V=\C^n$ with $s(x,y)=\re\sum_k\bar x_ky_k$, and let $\A$ consist of all complex $n\times n$ matrices. Then \as{C1}--\as{C4} hold. If every exchange of two strips is available, and the runs begin with nothing recorded and leave the reference strip as it is, the overlap of a configuration with the result of a run is one half of this comparison, and the operators of these runs generate $\A$ as a real vector space.
+\item Let all effects of $\A$ be available. Then \as{E1}--\as{E4} hold.
+\item The chances $p(E)=E_{11}$ satisfy \as{P1}. The rule $|a_i|^2/\sum_j|a_j|^2$ satisfies \as{P2}, and it satisfies \as{P3} for every $M$.
+\item The algebras of all matrices $a\otimes\1$ and $\1\otimes b$ satisfy \as{D1}--\as{D3} in the algebra of a pair of such systems.
+\item For every complex $n\times n$ matrix $U$ the map $X\mapsto UXU^\dagger$ satisfies \as{K}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is contained in Theorem~S14 of Paper~1: each strip has two bits, a record is never removed, and a step that makes no record can be undone. (b) The four conditions follow from the converse part of Theorem~\ref{T3}(b) below. The statements on the runs are those of Theorem~S9 of Paper~5. The runs are those of the same system to which (a) refers. (c) follows from Theorem~\ref{T3}(c). (d) $E_{11}=\tr(\rho E)$ for the matrix $\rho$ that has a 1 in the first place and zeros elsewhere. The properties of the squares are immediate, since $\sum_{ik}|b_{ik}|^2=\sum_i|a_i|^2$. (e) $(a\otimes\1)(\1\otimes b)=a\otimes b=(\1\otimes b)(a\otimes\1)$. The operator $i\1$ belongs to both algebras. A matrix with a single entry different from zero is a product $a\otimes b$ of two matrices of this kind, and every matrix is a sum of such matrices. (f) The map has the form of Theorem~\ref{T3}(e).
+\end{proof}
+\formal{all\_together, overlaps\_of\_the\_strips, one\_page\_for\_both (T)}
+
+\noindent
+Consistency is shown here for a model that is not a description of nature. In (c) to (f) the answers, the chances, the pair and the transformation are specified as mathematical objects. It is not claimed that each of them can be carried out by a run, nor that the chances follow from the rules for records. Ordinary quantum mechanics of a system with a finite-dimensional space satisfies \as{C1}--\as{K} as well.
+
+\section{None of the assumptions can be omitted}\label{sec:needed}
+
+\begin{theorem}[independence]\label{T2}
+For each of the nineteen assumptions there is a system in which the others of its group hold and this one does not. Table~\ref{tab:needed} contains them.
+\end{theorem}
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{without_records.pdf}
+\caption{The examples for records. Without \as{R1} and without \as{R2} the price of what is held is drawn against the steps. Without \as{R3} an operation makes the record (black square) and removes it again. Without \as{R4} the steps leave no record and cannot be undone.}\label{fig:norecords}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{without_answers.pdf}
+\caption{The examples for answers. Gray areas, the gray line and filled circles: available answers of a detector at two places. Open circles: answers that are not available, although they would have to be if the missing assumption held.}\label{fig:noanswers}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{without_chances.pdf}
+\caption{The examples for chances. Without \as{P1} the two halves of a sure answer have chances whose sum is $\frac12$ and not 1. Without \as{P2} the chance of the gray answer depends on its place in the list. Without \as{P3} it changes when the other answer is divided.}\label{fig:nochances}
+\end{figure}
+
+\begin{proof}
+The examples for records, answers and chances are shown in Figs.~\ref{fig:norecords} to~\ref{fig:nochances}.
+
+\emph{Records.} In the first, second and fourth example the conditions are $0,1,2,\dots$, and the only operation leads from $k$ to $k+1$, so that no step can be undone.
+
+Without \as{R1}, let $\rec(k)=\{1,\dots,k\}$, and let the price be the number of records. Then \as{R2} holds with $\e=1$, and \as{R3} holds. Every step makes a record, so that \as{R4} is satisfied. No number $C$ is an upper bound of the prices, and infinitely many steps cannot be undone.
+
+Without \as{R2}, let the records be the same and let the $i$th cost $2^{-i}$. The price of $\rec(k)$ is $1-2^{-k}$, and $C=1$. Again infinitely many steps cannot be undone.
+
+Without \as{R3}, let there be two conditions, one with and one without a single record, and let the operation exchange them. A step that makes a record can then be undone. This example does not show that the bound on the steps that cannot be undone needs \as{R3}. For this let the conditions be $0,1,2,\dots$, let the operation lead from $k$ to $k+1$, and let $\rec(k)$ be empty for even $k$ and consist of one and the same record for odd $k$. The price is at most 1. Every step changes the set of records, so that \as{R4} is satisfied, and again infinitely many steps cannot be undone.
+
+Without \as{R4}, let $\rec(k)=\varnothing$ for all $k$. The price is 0, and no step can be undone.
+
+\emph{Comparison.} In each example $\A$ consists of the operators $\alpha\1+\beta J$ with real $\alpha,\beta$, except in the fourth.
+
+Without \as{C1}, let $V=\C^2$ and $s(x,y)=\re(\bar x_1y_1-\bar x_2y_2)$, with $J$ the multiplication by $i$. The adjoint of $J$ is $-J$. The form takes both signs, and so does $-s$.
+
+Without \as{C2}, let $V$ consist of the sequences of complex numbers with finitely many members different from zero, with the usual comparison and with $J$ the multiplication by $i$. Finitely many members of $V$ occupy finitely many places.
+
+Without \as{C3}, let $V=\R^2$ with the usual comparison and $J(x_1,x_2)=(-2x_2,\frac12x_1)$. Then $J^2=-\1$. The adjoint of $J$ is $(x_1,x_2)\mapsto(\frac12x_2,-2x_1)$, which is not of the form $\alpha\1+\beta J$. This quarter turn does not preserve the comparison, since $s(Jx,Jx)=\frac14$ for $x=(1,0)$.
+
+Without \as{C4}, let $V=\R$ and let $\A$ consist of the multiplications by real numbers.
+
+\emph{Answers.} Let $B$ consist of the complex diagonal matrices with two rows. An effect is given by two numbers $e=(e_1,e_2)$ between 0 and 1, which state how often a detector answers at two places. The four sets are
+\[
+\{e_2\le e_1\},\qquad \{e_1,e_2\in\{0,1\}\},\qquad\{|e_1-e_2|\le\tfrac12\},\qquad\{e_1=e_2\}.
+\]
+In the first, $(1,0)$ occurs and its negation $(0,1)$ does not. In the second, $(1,1)$ occurs and $(\frac12,\frac12)$ does not. In the third, $(\frac12,0)$ occurs and twice this answer does not. The fourth does not distinguish the places. In each case the other three assumptions are verified directly. For \as{E4} it is sufficient that two answers with $e_1f_2\ne e_2f_1$ occur.
+
+\emph{Chances.} For \as{P1} let $n=1$, so that an effect is a number $r$ between 0 and 1, and let $p(r)=r^2$. Then $p(1)=1$, and $p(\frac12)+p(\frac12)=\frac12$.
+
+For \as{P2} lay the answers end to end on a line, each with the length $|a_i|^2$, and divide by the total length. Let the chance of an answer whose piece reaches from $u$ to $v$ be $v^2-u^2$. The chances add up to 1. If an answer is divided, its pieces occupy the same part of the line, and their chances add up to the same value, for every $M$. The answer with $|a|^2=1$ beside one with $|a|^2=3$ has the chance $\frac1{16}$ if it is listed first and $1-\frac9{16}=\frac7{16}$ if it is listed second.
+
+For \as{P3} let each of $n$ answers have the chance $1/n$. Of two answers each has $\frac12$. If the second is divided into two pieces, the first has $\frac13$.
+
+\emph{Pairs.} Without \as{D1}, let $P=A_1=A_2$ consist of all complex $2\times2$ matrices. Without \as{D2}, let $P=\C\times\C$, let $A_1$ consist of the pairs $(z,z)$ and $A_2$ of the pairs $(z,\bar z)$. Each part is the smallest full system and has a quarter turn, $(i,i)$ and $(i,-i)$. No operator $J$ with $J^2=-\1$ belongs to both, since $(z,z)=(w,\bar w)$ requires a real $z$. The parts generate $P$, because $(-i,-i)(i,-i)=(1,-1)$. Without \as{D3}, let $P$ consist of all complex $2\times2$ matrices, and $A_1$ and $A_2$ of the multiples of $\1$.
+
+\emph{Copies.} The transposition of $2\times2$ matrices takes positive matrices to positive matrices. If it is applied to one of two systems in the state $(1,0,0,1)$, not normalized, the result has the expectation value $-2$ for the vector $(0,1,-1,0)$.
+\end{proof}
+\formal{without\_the\_budget, without\_the\_least\_cost, without\_persistence, without\_the\_return, without\_the\_comparison, without\_finiteness, without\_adjoints, without\_a\_quarter\_turn, without\_negations, without\_parts, without\_sums, without\_enough, without\_additive\_chances, without\_names, without\_division, without\_commuting\_parts, without\_one\_turn, without\_making\_the\_pair, without\_copies (N); without\_persistence\_no\_bound (R)}
+
+\begin{table}[!t]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.9in}>{\raggedright\arraybackslash}p{2.5in}@{}}
+\toprule
+Without & System & What is lost\\\midrule
+\as{R1} & room for ever more records & a bound on the steps that cannot be undone\\
+\as{R2} & records that become cheaper without limit & the same\\
+\as{R3} & a mark that is made and removed again & that a step with a record is final, and the same bound\\
+\as{R4} & a motion that leaves no record and never returns & a bound on the steps that cannot be undone\\\addlinespace[3pt]
+\as{C1} & two complex numbers, compared with opposite signs & a positive inner product\\
+\as{C2} & infinitely many places & matrices of finite size\\
+\as{C3} & a quarter turn that stretches one direction and shrinks the other & the conjugate transpose\\
+\as{C4} & one real number & the number $i$\\\addlinespace[3pt]
+\as{E1} & a detector that never answers more often at the second place & some effects\\
+\as{E2} & a detector that answers always or never & some effects\\
+\as{E3} & a detector of limited contrast & some effects\\
+\as{E4} & a detector that does not distinguish the places & some effects\\\addlinespace[3pt]
+\as{P1} & the square of a chance & a density matrix\\
+\as{P2} & chances that depend on the order of the answers & the squares\\
+\as{P3} & the same chance for every answer & the squares\\\addlinespace[3pt]
+\as{D1} & one system taken twice & a pair\\
+\as{D2} & two complex numbers, the second of them conjugated & one pair: there are two sectors\\
+\as{D3} & a pair that contains more than its parts & that tests on the parts determine a state\\
+\as{K} & transposition & the form of Kraus\\
+\bottomrule
+\end{tabular}
+\caption{The systems of Theorem~\ref{T2}. In each of them the other assumptions of the group hold.}\label{tab:needed}
+\end{table}
+
+\noindent
+The groups build on one another. The examples for answers, chances, pairs and copies are systems of complex matrices, for which \as{C1}--\as{C4} hold. That the comparison is linear in formal sums is part of the setting, and its symmetry and positivity are treated as one assumption, of which the example violates the positivity. The theorem states independence inside a group. \as{P1} is the only assumption of the first way to obtain chances, and \as{K} is the only one of its group. For these two the example shows that the assumption can fail. There is no other assumption of the same group or way that the example would have to satisfy. It does not state that one assumption could not be replaced by another that is weaker in some other sense.
+
+\section{What follows from which assumptions}\label{sec:follows}
+
+\begin{theorem}[what the groups are equivalent to]\label{T3}
+\begin{enumerate}[label=(\alph*)]
+\item Let \as{R1}--\as{R4} hold, and let $x_0\leadsto x_1\leadsto x_2\leadsto\cdots$ be a history of a system. At most $C/\e$ of its steps cannot be undone.
+\item Let $\A$ be an algebra of operators on $V$. Conditions \as{C1}--\as{C4} hold if and only if there are a number $n$, a real linear map $\sigma$ from $V$ onto $\C^n$, and a homomorphism $M$ of real algebras from $\A$ to the complex $n\times n$ matrices, with
+\[
+s(x,y)=\re\,\sigma(x)^\dagger\sigma(y),\qquad \sigma(ax)=M(a)\sigma(x),
+\]
+such that the matrices $M(a)$ contain $i\1$ and with each matrix its conjugate transpose.
+\item Conditions \as{E1}--\as{E4} hold if and only if $O$ is the set of all effects of $B$.
+\item Condition \as{P1} holds if and only if there is a density matrix $\rho\in B$ with $p(E)=\re\tr(\rho E)$ for all effects $E$ of $B$. If a rule satisfies \as{P2} and \as{P3} for a number $M\ge3$, then the chance of the answer $i$ is $|a_i|^2/\sum_j|a_j|^2$ in every question that has at most $M$ answers and in which not all $a_i$ are zero. The rule of the squares satisfies \as{P2}, and \as{P3} for every $M$.
+\item Condition \as{K} holds if and only if there are $m\times n$ matrices $K_z$ with $\Phi(X)=\sum_zK_zXK_z^\dagger$ for all $X$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is Theorem~S7 of Paper~1. A step that makes a record raises the price by at least $\e$, and the price does not exceed $C$. A step that makes no record can be undone.
+
+(b) Let the conditions hold, and let $N$ be the set of all $w$ with $s(w,y)=0$ for all $y$. By \as{C3} every operator of $\A$ takes $N$ to itself, and it therefore acts on the quotient $V/N$. On this space the comparison is an inner product by \as{C1}, and the dimension is finite by \as{C2}. The adjoints of the operators belong to the algebra by \as{C3}, and the image of $J$ has the square $-\1$ and commutes with all of them by \as{C4}. Theorem~S2 of Paper~5 gives $n$, the map onto $\C^n$ and the matrices. Conversely, let $\sigma$ and $M$ be given. The real part of the inner product is symmetric and positive. Preimages of the $2n$ unit vectors of $\C^n$ over the real numbers satisfy \as{C2}. If $M(b)$ is the conjugate transpose of $M(a)$, then $b$ is an adjoint of $a$. If $M(J)=i\1$, then $J$ is a quarter turn.
+
+(c) In one direction this is Theorem~S4 of Paper~5. Conversely, the first three conditions are immediate for the set of all effects. For \as{E4} let $H^\dagger=H$. For a sufficiently large $t$ the matrix $E=\frac12(\1+t^{-1}H)$ is an effect, and $H=2tE-t\1$.
+
+(d) The first statement is Theorem~S5 of Paper~5. For its converse, write $E=K^\dagger K$. Then $\tr(\rho E)=\tr(K\rho K^\dagger)\ge0$. The second is Theorem~S6 of Paper~5, in which the answers form a finite set and not a list. By \as{P2} the chance of an answer does not depend on the order in which the set is listed, and the two versions are therefore equivalent. The third was shown with Theorem~\ref{T1}.
+
+(e) is the theorem of Choi and Kraus \cite{Choi,Kraus}, in the form of Theorem~S8 of Paper~5.
+\end{proof}
+\formal{records\_group, comparison\_group, answers\_group, additive\_group, names\_and\_division, squares\_satisfy\_both, copies\_group (F)}
+
+\begin{table}[!t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45in}>{\raggedright\arraybackslash}p{1.45in}>{\raggedright\arraybackslash}p{1.05in}@{}}
+\toprule
+Result & Assumptions & Proof\\\midrule
+Of two conditions of a history, the later one holds all records of the earlier one & \as{R3} & Paper 1, S5\\\addlinespace[2pt]
+At most $C/\e$ steps of a history cannot be undone & \as{R1}--\as{R4} & Paper 1, S7\\\addlinespace[2pt]
+What was done to a part is undone by an operation on this part alone, as long as nothing else has acted on it & none & Paper 1, S8\\\addlinespace[2pt]
+Repeated correction of errors fills a finite memory & none & Paper 1, S10, S11\\\addlinespace[2pt]
+Bell's inequality, if the answers are read off one shared record & none & Paper 1, S13\\\addlinespace[2pt]
+Complex matrices, with $i$ as the quarter turn & \as{C1}--\as{C4}, equivalent & Paper 5, S2, S3\\\addlinespace[2pt]
+All effects are available & \as{E1}--\as{E4}, equivalent & Paper 5, S4\\\addlinespace[2pt]
+Chances from one density matrix & \as{P1}, equivalent & Paper 5, S5\\\addlinespace[2pt]
+Chances as squares, for questions with at most $M$ answers & \as{P2}, \as{P3} up to $M\ge3$ & Paper 5, S6\\\addlinespace[2pt]
+The algebra of a pair is the tensor product, if one part is a full matrix system & \as{D1}--\as{D3} & Paper 5, S7(a)\\\addlinespace[2pt]
+Joint chances of tests on the parts determine all chances of a pair, if one part is a full matrix system & \as{D1}--\as{D3}, \as{P1} & Paper 5, S7(b)\\\addlinespace[2pt]
+Transformations have the form of Kraus & \as{K}, equivalent & Paper 5, S8\\
+\bottomrule
+\end{tabular}
+\caption{Which of the nineteen assumptions a result uses. ``None'' means that it uses none of the nineteen. Its own premises are stated in the paper named. The results on complex matrices in the last six rows presuppose \as{C1}--\as{C4} through their setting.}\label{tab:follows}
+\end{table}
+
+\paragraph{Where the number $i$ enters.} It is put in by \as{C4}. The assumption requires an operator whose square is $-\1$ and which commutes with all others, both as far as comparisons show, and the theorem states that nothing else is needed for complex matrices. In the model of the strips this operator is the step of all strips at once (Paper~5, Theorem~S9), and there it is not an additional assumption.
+
+\paragraph{What separates quantum from classical systems.} No assumption of the list does so. A system with $n$ distinguishable states, each of which is multiplied by a complex number of its own, satisfies \as{C1}--\as{C4}, and all its operators commute.
+
+\begin{proposition}[classical systems]\label{prop:classical}
+\begin{enumerate}[label=(\alph*)]
+\item The algebra of all complex diagonal $n\times n$ matrices satisfies \as{C1}--\as{C4} on $\C^n$ with the usual comparison, and its members commute.
+\item Conversely, let \as{C1}--\as{C4} hold, and let the matrices $M(a)$ of Theorem~\ref{T3}(b) commute with one another. Then there is an orthonormal basis of\/ $\C^n$ in which all of them are diagonal.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) follows from Theorem~\ref{T3}(b). (b) The set of the $M(a)$ contains with each matrix its conjugate transpose. If all of them commute, each is normal, and commuting normal matrices have a common orthonormal basis of eigenvectors.
+\end{proof}
+\formal{a\_classical\_system\_too (T), for (a). Part (b) has not been formalized}
+
+\noindent
+Whether the operations of a system commute is therefore a matter of experiment. For pairs, the measurements that violate Bell's inequality without the usual loopholes \cite{Hensen,Giustina,Shalm} show that the answers are not read off one shared record. Neither fact is derived in this series.
+
+\section{How many kinds a set of symmetries distinguishes}\label{sec:count}
+
+\subsection{Definition and theorem}
+
+Let the states of a system form a real Hilbert space $H$, and let $S$ be a set of bounded operators on it, the symmetries. A complex Hilbert space is also a real one, with the real part of the inner product. The multiplication by $i$ is then one of the symmetries, and antilinear symmetries such as CPT can be included. With each symmetry $S$ is assumed to contain its adjoint, for example with $i$ also $-i$. For a transformation that preserves lengths and has an inverse, the adjoint is the inverse.
+
+\begin{definition*}
+A \emph{kind} is a closed subspace of $H$, different from $0$, that every symmetry maps into itself. Several kinds are \emph{exclusive} if no state of one of them, other than $0$, is a sum of states of the others. Kinds that are orthogonal to one another, so that a system in a state of one is never found in a state of another, are exclusive. A kind is \emph{irreducible} if no other kind is contained in it.
+\end{definition*}
+
+\begin{theorem}[number of kinds]\label{T4}
+Let $H$ be the orthogonal sum of $n$ irreducible kinds. These are $n$ exclusive kinds, and there are never more than $n$.
+\end{theorem}
+\begin{proof}
+Let $V_1,\dots,V_n$ be the irreducible kinds with the projections $E_1,\dots,E_n$. Let $P$ be the projection on a closed subspace that the symmetries map into itself. Since $S$ contains the adjoints, $P$ and the $E_i$ commute with the symmetries.
+
+(a) \emph{There is a number $c$ with $\|Px\|^2=c\,\|x\|^2$ for all $x$ in $V_i$.} The operator $B=E_iPE_i$ is self-adjoint, commutes with the symmetries, and $\|Px\|^2=\langle x,Bx\rangle$ on $V_i$. For a real number $t$ let $T=B-t$, and let $R$ be the positive square root of $T^2$. It commutes with everything with which $T$ commutes, hence with the symmetries and with $E_i$. The vectors $x$ of $V_i$ with $Rx=-Tx$ form a closed subspace that the symmetries map into itself, so it is $V_i$ or $0$. In the first case $\langle x,Tx\rangle=-\langle x,Rx\rangle\le0$ on $V_i$. In the second case $(R+T)(R-T)x=0$ gives $Rx=Tx$, and $\langle x,Tx\rangle\ge0$ on $V_i$. For every $t$, therefore, $\langle x,Bx\rangle/\|x\|^2$ is at most $t$ for all $x\ne0$ in $V_i$, or at least $t$ for all of them. Hence it is constant.
+
+(b) \emph{Kinds $W_1,\dots,W_k$ that are orthogonal to one another.} Let $P_j$ be the projection on $W_j$, and let $c_{ij}$ be the numbers from (a). Because of the orthogonality $\sum_jc_{ij}\le1$ for each $i$. For $w\ne0$ in $W_j$ we have $\|E_iw\|^2=\langle E_iw,w\rangle=\langle P_jE_iw,w\rangle\le\sqrt{c_{ij}}\,\|E_iw\|\,\|w\|$, hence $\|E_iw\|^2\le c_{ij}\|w\|^2$. The sum over $i$ gives $\sum_ic_{ij}\ge1$ for each $j$. The sum of all $c_{ij}$ is thus at least $k$ and at most $n$.
+
+(c) \emph{Exclusive kinds $W_1,\dots,W_k$.} Each of them contains an irreducible kind. For $w\ne0$ in $W_j$ there is an $i$ with $P_jE_iw\ne0$. By (a) $P_j$ multiplies the lengths of all vectors of $V_i$ by the same factor, which is not zero, and $P_jV_i$ is therefore closed and irreducible. We may thus assume that the $W_j$ are irreducible. Suppose that $A=W_1+\dots+W_{j-1}$ is closed, and let $P$ be the projection on $A$. By (a), applied to $W_j$, $1-P$ multiplies the lengths of all vectors of $W_j$ by the same factor. This is not zero, since $W_j$ has only $0$ in common with $A$. Hence $W_j'=(1-P)W_j$ is a kind that is orthogonal to $A$, and $A+W_j=A+W_j'$ is closed. In this way we obtain, one after the other, $k$ kinds that are orthogonal to one another, and (b) gives $k\le n$.
+\end{proof}
+\formal{independent\_kinds\_le\_parts, parts\_are\_closed\_kinds; one\_factor for (a), with one\_number and a\_root\_of; closed\_kinds\_le\_parts for (b); contains\_an\_irreducible and straighten for (c) (K)}
+
+\noindent
+If two irreducible parts are equivalent, the decomposition is not unique, and there are many ways to choose the kinds. Their number is the same in all of them. This is the case for the three generations.
+
+\paragraph{Why the subspaces have to be closed.} For the states of a particle the theorem does not hold without this condition. Consider the states of a massless particle without spin, as functions of the momentum, and let $r$ be its magnitude. For each number $\alpha$ between 0 and 1 take the function $r^{\alpha}e^{-r}$ and all finite sums of the functions that the symmetries make of it. Along each direction such a sum is $r^{\alpha}$ times an analytic function of $r$. For different $\alpha$ the leading powers differ, and no sum of nonzero functions with different $\alpha$ vanishes. In this one irreducible representation there are thus infinitely many independent subspaces that the symmetries map into themselves. None of them is closed. No measurement of finite precision distinguishes a subspace from its closure, and the closure of each of them is the whole space. A closed subspace that the symmetries map into itself can also be described in another way: it consists of the states that an orthogonal projection leaves unchanged, and this projection commutes with all symmetries.
+
+\subsection{The Standard Model}
+
+\begin{table}[!t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Field & Multiplet & Space-time and CPT & and gauge symmetry\\\midrule
+Quark doublets & $3,\ 2,\ 1/6$ & $3\times6=18$ & 3\\
+Up quarks, right-handed & $3,\ 1,\ 2/3$ & $3\times3=9$ & 3\\
+Down quarks, right-handed & $3,\ 1,\ -1/3$ & $3\times3=9$ & 3\\
+Lepton doublets & $1,\ 2,\ -1/2$ & $3\times2=6$ & 3\\
+Charged leptons, right-handed & $1,\ 1,\ -1$ & $3\times1=3$ & 3\\
+Higgs doublet & $1,\ 2,\ 1/2$ & 4 & 1\\
+Gauge fields & $(8,1,0),\ (1,3,0),\ (1,1,0)$ & $8+3+1=12$ & 3\\\midrule
+Sum & & 61 & 19\\
+\bottomrule
+\end{tabular}
+\caption{The irreducible parts of the one-particle states of the Standard Model with three generations, before the Higgs mechanism. A multiplet is given by its dimensions under SU(3) and SU(2) and by its hypercharge. The Higgs doublet has four real components.}\label{tab:content}
+\end{table}
+
+We apply the theorem to the states of one particle of the free fields of the Standard Model, before the Higgs mechanism. The Higgs doublet is taken as a free field with a squared mass that is not negative. The symmetries are the multiplication by $i$, the transformations of the Poincar\'e group that are connected with the identity, and CPT. The following facts are standard \cite{Wigner,Weinberg}. The states of a massless particle with a given helicity form an irreducible representation of the Poincar\'e group, and representations with different helicities are not equivalent. The states of a massive particle with a given spin also form an irreducible representation. CPT is antilinear, exchanges a particle with its antiparticle and reverses the helicity. We use its standard form, in which each real component of the Higgs field goes over into itself.
+\begin{itemize}
+\item A field of a massless fermion with two components (Weyl) has a particle with one helicity, $\frac12$ or $-\frac12$, and an antiparticle with the opposite helicity. CPT exchanges them, and together they form one irreducible part.
+\item A gauge field has the helicities $+1$ and $-1$ and is its own antiparticle. CPT exchanges them, and together they form one irreducible part.
+\item A real scalar field gives one irreducible part.
+\end{itemize}
+If the global gauge transformations are added to the symmetries, the members of a multiplet are connected as well. The gauge group acts irreducibly on each multiplet of Table~\ref{tab:content}, and each multiplet gives one irreducible part. For the Higgs doublet this includes the antiparticles, which have the opposite hypercharge and are exchanged with the particles by CPT.
+
+\begin{proposition}[the four numbers]\label{prop:four}
+For the fields of Table~\ref{tab:content} there are $61$ exclusive kinds under the symmetries of space-time and CPT, and $19$ if the gauge symmetry is included. Of the $19$, the $16$ multiplets of fermions and of the Higgs field carry hypercharge, and the $3$ of the gauge fields do not. The difference is $61-19=42$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{T4} and the sums of Table~\ref{tab:content}. With $n_g$ generations the numbers are $15n_g+16$ and $5n_g+4$.
+\end{proof}
+\formal{the\_four\_numbers, components\_content, multiplets\_content (H), for the sums. That the parts are irreducible is not formalized}
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{kinds.pdf}
+\caption{The parts of Table~\ref{tab:content}, field by field and generation by generation. The number 42 is the sum, over the boxes, of the number of cells minus one.}\label{fig:kinds}
+\end{figure}
+\noindent
+Figure~\ref{fig:kinds} shows the parts. The number 42 is a difference. It is the sum, over the multiplets, of the number of parts of a multiplet minus one. The symmetries do not single out 42 of the kinds. A multiplet with six parts, for example, can be divided into them in many ways, and none of these is distinguished.
+
+\paragraph{A check.} The same rule can be applied after the Higgs mechanism. The symmetries that are then unbroken are those of color and electric charge. The particles are the six quarks, the three charged leptons and three neutrinos, all of them massive, the gluons, the photon, the $W$, the $Z$ and the Higgs boson. The neutrinos are taken to be their own antiparticles. A field that differs from its antiparticle in a charge gives one part. This holds for the six quarks, the three charged leptons and the $W$. The three neutrinos, the gluon multiplet, the photon, the $Z$ and the Higgs boson give one part each. The sum is 17, the usual number of elementary particles of the Standard Model. Without the gauge symmetry, and with CPT in its standard form, it is 58, since a massive fermion and its antiparticle then give two parts for each color.
+
+\paragraph{What is put in.} The number 61 depends on the following. The gauge group, the multiplets and the number of generations are taken from experiment. The states are those of one particle of free fields. CPT is included; without it one would obtain 118. Its standard form matters for the Higgs doublet only. If CPT were combined with an internal transformation, two of the components of this field, or all of them in pairs, could be connected, and the first number would be 60 or 59. The list is that of the fields before the Higgs mechanism. The fermions and the gauge fields are then massless, and the squared mass of the Higgs field is taken not to be negative. It contains no right-handed neutrino. The masses of the neutrinos are then attributed to Weinberg's operator \cite{Weinberg79}, which contains no further field. With three right-handed neutrinos the numbers are 64 and 22. It contains no other particle, in particular no particle of dark matter, and no graviton. Papers~4 and~43 of this series use right-handed neutrinos, which is not compatible with the number 61, and this has not been resolved.
+
+\paragraph{What the number does not show.} It is a property of the list of fields and does not explain the list. Other lists give the same number. With the same pattern of multiplets, $N$ colors and $n_g$ generations give $(4N+3)n_g+N^2+7$ parts and $5n_g+4$ multiplets. For four colors and two generations the first number is also 61.
+
+\needspace{13\baselineskip}\section{A conjecture on energy densities}\label{sec:shares}
+
+\begin{conjecture}\label{conj}
+The energy density of the universe at present is divided in proportion to the numbers of Proposition~\ref{prop:four}. The $3$ multiplets of the gauge fields correspond to baryonic matter, the $16$ other multiplets to dark matter, and the difference $42$ to dark energy:
+\[
+\frac{\Omega_b}{\Omega_m}=\frac3{19},\qquad \Omega_m=\frac{19}{61},\qquad \Omega_\Lambda=\frac{42}{61}.
+\]
+\end{conjecture}
+
+\noindent
+We know of no derivation. The conjecture rests on the agreement of numbers that were known when it was formulated. The first ratio is the more significant one, because it does not change with time. Table~\ref{tab:data} and Fig.~\ref{fig:shares} contain the comparison with recent determinations, all of which assume a cosmological constant and a flat universe.
+
+\begin{table}[!t]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcrcr@{}}
+\toprule
+Data & $\Omega_b/\Omega_m$ & $\frac3{19}=0.1579$ & $\Omega_m$ & $\frac{19}{61}=0.3115$\\\midrule
+Planck \cite{Planck} & $0.1564\pm0.0016$ & $+0.9\,\sigma$ & $0.3153\pm0.0073$ & $-0.5\,\sigma$\\
+Planck, ACT \cite{ACT} & $0.1580\pm0.0015$ & $0.0\,\sigma$ & $0.3116\pm0.0071$ & $0.0\,\sigma$\\
+Planck, ACT, SPT \cite{SPT} & $0.1563\pm0.0012$ & $+1.4\,\sigma$ & $0.3175\pm0.0055$ & $-1.1\,\sigma$\\\addlinespace[3pt]
+Planck, ACT, lensing, DESI \cite{ACT} & $0.1606\pm0.0009$ & $-2.9\,\sigma$ & $0.3003\pm0.0035$ & $+3.2\,\sigma$\\
+Planck, ACT, SPT, DESI \cite{SPT} & $0.1592\pm0.0009$ & $-1.5\,\sigma$ & $0.3045\pm0.0033$ & $+2.1\,\sigma$\\
+\bottomrule
+\end{tabular}
+\caption{The conjecture and observations. The first three rows use the cosmic microwave background, and the last two include the baryon acoustic oscillations of the second release of DESI \cite{DESI}. The ratio $\Omega_b/\Omega_m$ was computed from the published values of $\Omega_bh^2$ and $\Omega_ch^2$, with their errors treated as independent and with neutrinos of a total mass of 0.06~eV counted as matter. The deviations are those of the conjectured from the observed value. The rows are not independent of one another.}\label{tab:data}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{shares.pdf}
+\caption{Conjecture~\ref{conj} and the observations of Table~\ref{tab:data}, with errors of one standard deviation. The vertical lines are the conjectured ratios. The rows below the dashed line include the acoustic oscillations. The conjecture has not been derived.}\label{fig:shares}
+\end{figure}
+
+\paragraph{In favor.} The microwave background alone agrees with both ratios. If the formulas above are evaluated for all cases with 2 to 7 colors and 1 to 7 generations, only 3 colors with 3 generations agree with both observed values to four standard deviations, and this is so for each row of the table (Fig.~\ref{fig:cases}). The next cases differ strongly: two generations give $3/14$ and four give $3/24$ for the share of baryons, at a distance of more than 15 standard deviations.
+
+\begin{figure}[t]
+\centering\includegraphics[scale=.92]{colors_and_generations.pdf}
+\caption{The numbers of multiplets and of parts for other numbers of colors and generations, with the same pattern of multiplets. Below each number of generations is the ratio that would correspond to $\Omega_b/\Omega_m$, and in each cell the numbers whose ratio would correspond to $\Omega_m$. The cases have not been derived from anything. They show how far the agreement depends on the numbers 3 and 3.}\label{fig:cases}
+\end{figure}
+\needspace{6\baselineskip}\paragraph{Against.}
+\begin{itemize}
+\item If the acoustic oscillations are included, the observed share of baryons is larger than $3/19$ by 1.5 to 2.9 standard deviations, and the observed $\Omega_m$ is smaller than $19/61$ by 2.1 to 3.2. The two kinds of data are themselves in tension at 2.8 standard deviations if dark energy is constant \cite{SPT}. If future data confirm the combined values with smaller errors, the conjecture is false. Together with supernovae, the data of DESI prefer a dark energy that changes with time, at 2.8 to 4.2 standard deviations \cite{DESI}, and the values of the table presuppose that it does not.
+\item No reason is known why every multiplet and every kind should count equally in an energy. Theorem~\ref{T4} concerns numbers of kinds and says nothing of energies. Since 42 is a difference, there is also no set of 42 kinds to which the dark energy would belong.
+\item $\Omega_m$ changes with time. In the standard model of cosmology it was about 0.6 at redshift 0.5, and it will be about 0.05 when the universe has doubled in size. The equality can hold only at one time, and no reason is known why this should be the present.
+\item The correspondence is one of numbers only. The matter that is called baryonic consists of quarks and gluons, and in the conjecture the number 3 comes from gauge fields. Quarks are among the 16 that correspond to dark matter.
+\item The conjecture was found after the values were known. If any division is permitted, about ten of the 111 denominators from 10 to 120 reproduce the values of Planck for $\Omega_b$, $\Omega_c$ and $\Omega_\Lambda$ to one standard deviation.
+\end{itemize}
+
+\paragraph{What would refute it.} A share of baryons in matter that is established to differ from $3/19$. The discovery of a further elementary field, in particular of a particle of dark matter, or the proof that neutrinos have right-handed partners, for instance because they are not their own antiparticles. With three right-handed neutrinos the share of baryons would be $3/22=0.136$, more than 12 standard deviations from every row of the table.
+
+\section{Limitations}\label{sec:limits}
+
+The nineteen assumptions are not derived from anything more fundamental. That a system in nature satisfies them is a matter of experiment, and for a measured quantity the agreement can only be established with an error. The independence is proved for the assumptions in the form given here.
+
+Infinite systems are not treated. The list does not determine which answer occurs in a single trial. It contains nothing on the symmetry of outcomes that Paper~50 uses for Born's rule, which concerns the runs of its model.
+
+The gauge group, the multiplets, the number of generations, the masses and the coupling constants are not derived here, and neither is gravity. Other papers of the series propose routes to some of them, with further assumptions. The minimum principle and the additional cost of joint enforcement, which some of these papers use, are not part of this list.
+
+\paragraph{Relation to version 9.0.} The published version~9.0 of this paper contained numerical statements that are not maintained. The number $102^{61}$ was compared with the entropy of the cosmological horizon. It is a number of arrangements, whose logarithm is 282, and the comparison is not justified. The two criteria by which the 61 types were divided into 42, 16 and 3 do not give these numbers, and Sec.~\ref{sec:count} replaces them. The value of the weak mixing angle is not treated here.
+
+\section*{Verification}
+Theorems~\ref{T1}--\ref{T4} have been stated and proved in the proof assistant Lean~4 (version 4.33.1) with the library Mathlib. The proofs use no axioms beyond the three that are standard in Lean. The seven files written for this paper contain 110 theorems (Table~\ref{tab:lean}). The files of Papers~1, 5 and~50 on which they rest are included without change. All files have been built one after the other in an empty folder. In a second session of the project they were built again and compared with the text, except for \lean{MarkForever}, which was added afterwards, written in one session and built again in another. Theorem~\ref{T4} was also proved in another way. No outside expert has examined them.
+
+A formal proof establishes that a conclusion follows from the stated definitions, and not that the definitions express what the text says. All definitions that are needed to read the assumptions are in one file, which contains nothing else, and Appendix~\ref{sec:formal} prints them. Not formalized are Proposition~\ref{prop:classical}(b), the statements of Sec.~\ref{sec:count} on the representations of the Standard Model and on subspaces that are not closed, and the comparison with observations.
+
+\section*{Data availability}
+The Lean source files accompany this version as the archive \lean{Paper\_13\_Lean\_files\_v10.3.zip}, with fixed versions of Lean and Mathlib and instructions for building them. Its SHA-256 checksum is \lean{66038bd5f08dafca07c0c185962636fc} \lean{df65ec7b4d30db53b1fc7168282af046}. The archive is published together with this supplement, \href{https://doi.org/10.5281/zenodo.24732702}{doi:10.5281/zenodo.24732702}. The cosmological values are taken from the tables of the papers cited.
+
+\section*{Use of artificial intelligence}
+The conceptual framework, the questions and the interpretations are due to the author, who is responsible for the content. The Lean code, the proofs and the greater part of the text were produced by the language models Claude (Anthropic) and Codex (OpenAI) under the author's direction, in several sessions with separate tasks. The work has not yet been reviewed by an outside expert.
+
+\begin{thebibliography}{40}\small
+\bibitem{P1} E.~S.~Brooke, \emph{The Enforceability of Distinction}, APF Paper~1, version~6.4, 2026. \href{https://doi.org/10.5281/zenodo.18439200}{doi:10.5281/zenodo.18439200}. The results used here are those of the Technical Supplement, version~10.8. \href{https://doi.org/10.5281/zenodo.19714957}{doi:10.5281/zenodo.19714957}
+\bibitem{P5} E.~S.~Brooke, \emph{Quantum Structure in Finite Systems}, APF Paper~5, version~3.0, 2026. \href{https://doi.org/10.5281/zenodo.18439433}{doi:10.5281/zenodo.18439433}. The results used here are those of the Technical Supplement, version~8.6. \href{https://doi.org/10.5281/zenodo.19908706}{doi:10.5281/zenodo.19908706}
+\bibitem{P50} E.~S.~Brooke, \emph{A Finite Foundation for Quantum Mechanics from Bits and Records}, APF Paper~50, version~1.0, 2026. \href{https://doi.org/10.5281/zenodo.25728551}{doi:10.5281/zenodo.25728551}
+\bibitem{Huntington} E.~V.~Huntington, Sets of independent postulates for the algebra of logic, \emph{Transactions of the American Mathematical Society} \textbf{5} (1904), 288--309. \href{https://doi.org/10.1090/s0002-9947-1904-1500675-4}{doi:10.1090/s0002-9947-1904-1500675-4}
+\bibitem{Bassi} A.~Bassi, K.~Lochan, S.~Satin, T.~P.~Singh, H.~Ulbricht, Models of wave-function collapse, underlying theories, and experimental tests, \emph{Reviews of Modern Physics} \textbf{85} (2013), 471--527. \href{https://doi.org/10.1103/RevModPhys.85.471}{doi:10.1103/RevModPhys.85.471}
+\bibitem{Peres} A.~Peres, Proposed test for complex versus quaternion quantum theory, \emph{Physical Review Letters} \textbf{42} (1979), 683--686. \href{https://doi.org/10.1103/PhysRevLett.42.683}{doi:10.1103/PhysRevLett.42.683}
+\bibitem{Sinha} U.~Sinha, C.~Couteau, T.~Jennewein, R.~Laflamme, G.~Weihs, Ruling out multi-order interference in quantum mechanics, \emph{Science} \textbf{329} (2010), 418--421. \href{https://doi.org/10.1126/science.1190545}{doi:10.1126/science.1190545}
+\bibitem{Renou} M.-O.~Renou \emph{et al.}, Quantum theory based on real numbers can be experimentally falsified, \emph{Nature} \textbf{600} (2021), 625--629. \href{https://doi.org/10.1038/s41586-021-04160-4}{doi:10.1038/s41586-021-04160-4}
+\bibitem{Gleason} A.~M.~Gleason, Measures on the closed subspaces of a Hilbert space, \emph{Journal of Mathematics and Mechanics} \textbf{6} (1957), 885--893. \href{https://doi.org/10.1512/iumj.1957.6.56050}{doi:10.1512/iumj.1957.6.56050}
+\bibitem{Busch} P.~Busch, Quantum states and generalized observables: a simple proof of Gleason's theorem, \emph{Physical Review Letters} \textbf{91} (2003), 120403. \href{https://doi.org/10.1103/PhysRevLett.91.120403}{doi:10.1103/PhysRevLett.91.120403}
+\bibitem{Choi} M.-D.~Choi, Completely positive linear maps on complex matrices, \emph{Linear Algebra and its Applications} \textbf{10} (1975), 285--290. \href{https://doi.org/10.1016/0024-3795(75)90075-0}{doi:10.1016/0024-3795(75)90075-0}
+\bibitem{Kraus} K.~Kraus, General state changes in quantum theory, \emph{Annals of Physics} \textbf{64} (1971), 311--335. \href{https://doi.org/10.1016/0003-4916(71)90108-4}{doi:10.1016/0003-4916(71)90108-4}
+\bibitem{Hensen} B.~Hensen \emph{et al.}, Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres, \emph{Nature} \textbf{526} (2015), 682--686. \href{https://doi.org/10.1038/nature15759}{doi:10.1038/nature15759}
+\bibitem{Giustina} M.~Giustina \emph{et al.}, Significant-loophole-free test of Bell's theorem with entangled photons, \emph{Physical Review Letters} \textbf{115} (2015), 250401. \href{https://doi.org/10.1103/PhysRevLett.115.250401}{doi:10.1103/PhysRevLett.115.250401}
+\bibitem{Shalm} L.~K.~Shalm \emph{et al.}, Strong loophole-free test of local realism, \emph{Physical Review Letters} \textbf{115} (2015), 250402. \href{https://doi.org/10.1103/PhysRevLett.115.250402}{doi:10.1103/PhysRevLett.115.250402}
+\bibitem{Wigner} E.~Wigner, On unitary representations of the inhomogeneous Lorentz group, \emph{Annals of Mathematics} \textbf{40} (1939), 149--204. \href{https://doi.org/10.2307/1968551}{doi:10.2307/1968551}
+\bibitem{Weinberg} S.~Weinberg, \emph{The Quantum Theory of Fields}, vol.~1, Cambridge University Press, 1995. \href{https://doi.org/10.1017/CBO9781139644167}{doi:10.1017/CBO9781139644167}
+\bibitem{Weinberg79} S.~Weinberg, Baryon- and lepton-nonconserving processes, \emph{Physical Review Letters} \textbf{43} (1979), 1566--1570. \href{https://doi.org/10.1103/PhysRevLett.43.1566}{doi:10.1103/PhysRevLett.43.1566}
+\bibitem{Planck} Planck Collaboration, \emph{Planck} 2018 results. VI. Cosmological parameters, \emph{Astronomy \& Astrophysics} \textbf{641} (2020), A6. \href{https://doi.org/10.1051/0004-6361/201833910}{doi:10.1051/0004-6361/201833910}
+\bibitem{ACT} T.~Louis \emph{et al.}, The Atacama Cosmology Telescope: DR6 power spectra, likelihoods and $\Lambda$CDM parameters, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{2025} (11), 062. Table~5. \href{https://doi.org/10.1088/1475-7516/2025/11/062}{doi:10.1088/1475-7516/2025/11/062}
+\bibitem{SPT} E.~Camphuis \emph{et al.}, SPT-3G D1: CMB temperature and polarization power spectra and cosmology from 2019 and 2020 observations of the SPT-3G Main field, 2025. Tables~I and~VI. \href{https://arxiv.org/abs/2506.20707}{arXiv:2506.20707}
+\bibitem{DESI} DESI Collaboration, DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints, \emph{Physical Review D} \textbf{112} (2025), 083515. \href{https://doi.org/10.1103/tr6y-kpc6}{doi:10.1103/tr6y-kpc6}
+\end{thebibliography}
+
+\appendix\renewcommand{\thesection}{\Alph{section}}
+\section{Formal files}\label{sec:lean}
+
+\begin{table}[!h]
+\centering\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+File & Letter & Contents\\\midrule
+\lean{TheAssumptions} & & The nineteen assumptions. Definitions only\\
+\lean{AllTogether} & T & Theorem~\ref{T1}, Proposition~\ref{prop:classical}(a)\\
+\lean{EachIsNeeded} & N & Theorem~\ref{T2}\\
+\lean{MarkForever} & R & Theorem~\ref{T2}, the second example for \as{R3}\\
+\lean{WhatFollows} & F & Theorem~\ref{T3}\\
+\lean{ClosedKinds} & K & Theorem~\ref{T4}\\
+\lean{HowManyKinds} & H & The sums of Proposition~\ref{prop:four}, Theorem~\ref{T4} for modules without a topology\\
+\lean{Checked} & & Prints the axioms used by the results named in the text\\\midrule
+17 files & & Taken without change from the files of Papers~1, 5 and~50\\
+\bottomrule
+\end{tabular}
+\caption{The Lean files.}\label{tab:lean}
+\end{table}
+
+\section{The assumptions in Lean}\label{sec:formal}
+
+These are the definitions of the file \lean{TheAssumptions}, without the comments. \lean{Reached} is the relation $\leadsto$, and \lean{ReflTransGen} is its construction from single operations. \lean{finSigmaFinEquiv}~$\langle i,k\rangle$ is the place of the $k$th piece of the $i$th answer in the new list. \lean{withCopy} applies $\Phi$ to the second of two indices.
+
+\begin{lstlisting}
+def Reached (op : S → S → Prop) : S → S → Prop := Relation.ReflTransGen op
+def Budget (price : Finset R → ℝ) (held : S → Finset R) (C : ℝ) : Prop := ∀ x, price (held x) ≤ C
+def LeastCost (price : Finset R → ℝ) (C ε : ℝ) : Prop :=
+  0 < ε ∧ ∀ (A : Finset R) (r : R), r ∉ A → price (insert r A) ≤ C → price A + ε ≤ price (insert r A)
+def Persistence (op : S → S → Prop) (held : S → Finset R) : Prop := ∀ x y, op x y → held x ⊆ held y
+def Return (op : S → S → Prop) (held : S → Finset R) : Prop :=
+  ∀ x y, op x y → held y = held x → Reached op y x
+def Comparison (s : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) : Prop := (∀ x y, s x y = s y x) ∧ ∀ w, 0 ≤ s w w
+def Finiteness (s : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) : Prop :=
+  ∃ t : Finset V, ∀ w, ∃ v ∈ Submodule.span ℝ (t : Set V), ∀ y, s w y = s v y
+def Adjoints (s : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (A : Subalgebra ℝ (V →ₗ[ℝ] V)) : Prop :=
+  ∀ a ∈ A, ∃ b ∈ A, ∀ x y, s (a x) y = s x (b y)
+def HasQuarterTurn (s : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (A : Subalgebra ℝ (V →ₗ[ℝ] V)) : Prop :=
+  ∃ J ∈ A, (∀ x y, s (J (J x)) y = -s x y) ∧ ∀ a ∈ A, ∀ x y, s (J (a x)) y = s (a (J x)) y
+def IsEffect (B : Subalgebra ℝ (Matrix (Fin n) (Fin n) ℂ)) (E : Matrix (Fin n) (Fin n) ℂ) : Prop :=
+  E ∈ B ∧ E.PosSemidef ∧ (1 - E).PosSemidef
+def Negations (O : Set (Matrix (Fin n) (Fin n) ℂ)) : Prop := 1 ∈ O ∧ ∀ E ∈ O, 1 - E ∈ O
+def Parts (O : Set (Matrix (Fin n) (Fin n) ℂ)) : Prop :=
+  ∀ E ∈ O, ∀ r : ℝ, 0 ≤ r → r ≤ 1 → r • E ∈ O
+def Sums (O : Set (Matrix (Fin n) (Fin n) ℂ)) : Prop :=
+  ∀ E ∈ O, ∀ F ∈ O, (1 - (E + F)).PosSemidef → E + F ∈ O
+def Enough (B : Subalgebra ℝ (Matrix (Fin n) (Fin n) ℂ)) (O : Set (Matrix (Fin n) (Fin n) ℂ)) : Prop :=
+  ∀ H ∈ B, Hᴴ = H → H ∈ Submodule.span ℝ O
+def Additive (B : Subalgebra ℝ (Matrix (Fin n) (Fin n) ℂ)) (p : Matrix (Fin n) (Fin n) ℂ → ℝ) : Prop :=
+  (∀ E, IsEffect B E → 0 ≤ p E) ∧ p 1 = 1 ∧
+    ∀ E F, IsEffect B E → IsEffect B F → IsEffect B (E + F) → p (E + F) = p E + p F
+structure Rule where
+  chance : ∀ {n : ℕ}, (Fin n → ℂ) → Fin n → ℝ
+  nonneg : ∀ {n : ℕ} (a : Fin n → ℂ) (i : Fin n), 0 ≤ chance a i
+  whole : ∀ {n : ℕ} (a : Fin n → ℂ), ∑ i, normSq (a i) ≠ 0 → ∑ i, chance a i = 1
+def Names (P : Rule) : Prop :=
+  ∀ {n : ℕ} (e : Equiv.Perm (Fin n)) (a : Fin n → ℂ) (k : Fin n), P.chance (fun x => a (e x)) k = P.chance a (e k)
+def Division (M : ℕ) (P : Rule) : Prop :=
+  ∀ {n : ℕ} (m : Fin n → ℕ) (a : Fin n → ℂ) (b : Fin (∑ i, m i) → ℂ), ∑ i, m i ≤ M →
+    (∀ i, ∑ k, normSq (b (finSigmaFinEquiv ⟨i, k⟩)) = normSq (a i)) →
+      ∀ i, P.chance a i = ∑ k, P.chance b (finSigmaFinEquiv ⟨i, k⟩)
+def PartsCommute (A₁ A₂ : Subalgebra ℝ Q) : Prop := ∀ a ∈ A₁, ∀ b ∈ A₂, a * b = b * a
+def OneTurn (A₁ A₂ : Subalgebra ℝ Q) : Prop :=
+  ∃ J ∈ A₁, J ∈ A₂ ∧ J * J = -1 ∧ ∀ c : Q, J * c = c * J
+def MakeThePair (A₁ A₂ : Subalgebra ℝ Q) : Prop := A₁ ⊔ A₂ = ⊤
+def withCopy (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ)
+    (X : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ) : Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=
+  fun p q => Φ (fun k l => X (p.1, k) (q.1, l)) p.2 q.2
+def Copies (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ) : Prop :=
+  ∀ X, X.PosSemidef → (withCopy Φ X).PosSemidef
+\end{lstlisting}
+
+\noindent
+The theorems on the groups that are equivalences read as follows. \lean{ByComplexMatrices} is the right-hand side of Theorem~\ref{T3}(b).
+
+\begin{lstlisting}
+def ByComplexMatrices (s : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (A : Subalgebra ℝ (V →ₗ[ℝ] V)) : Prop :=
+  ∃ (n : ℕ) (e : V →ₗ[ℝ] (Fin n → ℂ)) (M : A →ₐ[ℝ] Matrix (Fin n) (Fin n) ℂ), Function.Surjective e ∧
+    (∀ x y, s x y = (star (e x) ⬝ᵥ e y).re) ∧ (∀ (a : A) x, e (a.1 x) = M a *ᵥ e x) ∧
+    (∀ a, ∃ b, M b = (M a)ᴴ) ∧ ∃ J, M J = I • 1
+theorem comparison_group (s : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (A : Subalgebra ℝ (V →ₗ[ℝ] V)) :
+    (Comparison s ∧ Finiteness s ∧ Adjoints s A ∧ HasQuarterTurn s A) ↔ ByComplexMatrices s A
+theorem answers_group (B : Subalgebra ℝ (Matrix (Fin n) (Fin n) ℂ)) (O : Set (Matrix (Fin n) (Fin n) ℂ)) :
+    ((∀ E ∈ O, IsEffect B E) ∧ Negations O ∧ Parts O ∧ Sums O ∧ Enough B O) ↔ O = {E | IsEffect B E}
+theorem additive_group (B : Subalgebra ℝ (Matrix (Fin n) (Fin n) ℂ)) (p : Matrix (Fin n) (Fin n) ℂ → ℝ) :
+    Additive B p ↔ ∃ ρ ∈ B, ρ.PosSemidef ∧ ρ.trace = 1 ∧ ∀ E, IsEffect B E → p E = (ρ * E).trace.re
+theorem names_and_division {P : Rule} {M : ℕ} (names : Names P) (d : Division M P) (three : 3 ≤ M) {n : ℕ}
+    (a : Fin n → ℂ) (h : ∑ i, normSq (a i) ≠ 0) (few : n ≤ M) (i : Fin n) :
+    P.chance a i = normSq (a i) / ∑ j, normSq (a j)
+theorem copies_group {n m : ℕ} (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ) :
+    Copies Φ ↔ ∃ K : Fin n × Fin m → Matrix (Fin m) (Fin n) ℂ, ∀ X, Φ X = ∑ z, K z * X * (K z)ᴴ
+\end{lstlisting}
+
+\end{document}
