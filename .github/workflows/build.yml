@@ -38,6 +38,7 @@ jobs:
           other = {a.strip() for r in results for a in r[2].split(",") if a.strip()} - standard
           assert "declaration uses 'sorry'" not in text and "declaration uses `sorry`" not in text, "a proof has a gap"
           assert not other, f"other axioms: {other}"
-          assert len({r[0] for r in results}) == 46, f"{len(results)} results reported, 46 expected"
-          print("46 results, none outside the three standard axioms")
+          named = set(re.findall(r"Checked\.lean:\d+:\d+: '([^' ]+)' (?:does not depend|depends)", text))
+          assert len(named) == 46, f"{len(named)} results reported by Checked, 46 expected"
+          print("46 results named in the supplement, none outside the three standard axioms")
           EOF

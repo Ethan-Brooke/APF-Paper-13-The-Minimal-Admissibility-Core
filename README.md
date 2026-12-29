@@ -60,7 +60,7 @@ lake exe cache get
 lake build
 ```
 
-The first command fetches Mathlib, the library on which the proofs rest. The second checks every proof, which takes a few minutes. At the end the axioms behind the 46 results named in the supplement are listed. Only the three that are standard in Lean should occur: `propext`, `Classical.choice` and `Quot.sound`. The same check runs on GitHub whenever a file changes.
+The first command fetches Mathlib, the library on which the proofs rest. The second checks every proof, which takes about a minute on a machine with Mathlib in place. At the end the axioms behind the 46 results named in the supplement are listed. Only the three that are standard in Lean should occur: `propext`, `Classical.choice` and `Quot.sound`. The same check runs on GitHub whenever a file changes.
 
 A proof in Lean shows that a conclusion follows from the stated definitions. Whether the definitions describe the world has to be judged by reading them.
 
@@ -91,4 +91,4 @@ No outside expert has reviewed the work yet. Corrections and questions are welco
 
 The paper and its supplement are © 2026 Ethan S. Brooke, under the Creative Commons Attribution 4.0 license ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Lean files are under the [Apache License 2.0](LICENSE).
 
-Earlier editions of the paper, and the code that belonged to them, are superseded. They are kept under the tag [`earlier-editions`](https://github.com/Ethan-Brooke/APF-Paper-13-The-Minimal-Admissibility-Core/tree/earlier-editions).
+Earlier editions of the paper, and the code that belonged to them, are superseded. They are kept in the branch [`earlier-editions`](https://github.com/Ethan-Brooke/APF-Paper-13-The-Minimal-Admissibility-Core/tree/earlier-editions).
